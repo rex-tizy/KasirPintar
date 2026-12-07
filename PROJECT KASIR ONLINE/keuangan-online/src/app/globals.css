@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.backdrop-blur-xs {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.shadow-xs {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+.rounded-xs {
+  border-radius: 2px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 1280px;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient subtle emerald/indigo glow & fading grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(65rem 42rem at 92% -8%, rgba(16, 185, 129, 0.1), transparent 60%),
+    radial-gradient(55rem 38rem at -6% 10%, rgba(99, 102, 241, 0.07), transparent 60%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 55%, transparent 100%);
+}
+
+/* TRUE DESKTOP WEBSITE SHELL */
+#desktop-web-shell {
+  position: relative;
+  z-index: 10;
+  min-width: 1280px;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.018em;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean editable number input box for POS */
+input[type='number'].qty-input-box::-webkit-inner-spin-button,
+input[type='number'].qty-input-box::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'].qty-input-box {
+  -moz-appearance: textfield;
+}
+
+:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #10b981;
+  background-color: #fff;
+  outline: none;
+}
+
+button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.13s ease, background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.pos-instant,
+.pos-instant * {
+  transition: none !important;
+  animation: none !important;
+}
+.pos-instant:active {
+  transform: none !important;
+}
+
+/* SaaS Card + Cursor Spotlight */
+.saas-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.saas-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.08), transparent 70%);
+}
+@media (hover: hover) {
+  .saas-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.09);
+  }
+  .saas-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Hero card & 3D canvas */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 56%, #ecfdf5 100%);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+#hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
+}
+
+/* Persistent Collapsible Left Sidebar */
+#app-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  transition: width 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#app-sidebar.is-collapsed {
+  width: 68px;
+}
+#app-sidebar.is-collapsed .sb-hide {
+  display: none !important;
+}
+#app-sidebar.is-collapsed .sb-center {
+  justify-content: center !important;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+/* Tree-View Connector Lines for Dashboard Parent */
+.tree-branch-list {
+  position: relative;
+  margin-left: 1.05rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid #e2e8f0;
+}
+.tree-branch-item {
+  position: relative;
+}
+.tree-branch-item::before {
+  content: '';
+  position: absolute;
+  left: -0.85rem;
+  top: 50%;
+  width: 0.6rem;
+  height: 1px;
+  background-color: #cbd5e1;
+  transform: translateY(-50%);
+}
+.tree-branch-item.is-active-branch::before {
+  background-color: #059669;
+}
+
+/* Chrome Browser Tab Strip */
+.chrome-tab {
+  position: relative;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.chrome-tab-active {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+.chrome-tab-active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background-color: #059669;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+header.sticky {
+  transition: box-shadow 0.22s ease;
+}
+header.is-scrolled {
+  box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.3);
+}
+
+.reveal-item {
+  animation: revealIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bar-animate {
+  transform-origin: bottom;
+  animation: barRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes barRise {
+  from {
+    transform: scaleY(0.1);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.barcode-bars {
+  height: 36px;
+  background: repeating-linear-gradient(
+    90deg,
+    #0f172a 0px,
+    #0f172a 2px,
+    transparent 2px,
+    transparent 4px,
+    #0f172a 4px,
+    #0f172a 5px,
+    transparent 5px,
+    transparent 8px,
+    #0f172a 8px,
+    #0f172a 11px,
+    transparent 11px,
+    transparent 13px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
