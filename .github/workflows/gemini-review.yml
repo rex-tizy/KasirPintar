@@ -26,16 +26,26 @@ jobs:
           persist-credentials: false
 
       - name: Run Gemini CLI
+        id: gemini
         uses: google-github-actions/run-gemini-cli@v0
         env:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ITEM_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
             Kamu adalah AI code reviewer untuk repository ${{ github.repository }}.
-            Tinjau perubahan kode atau pertanyaan pada nomor #${{ env.ITEM_NUMBER }}.
+            Tinjau kode atau pertanyaan pada nomor #${{ github.event.pull_request.number || github.event.issue.number }}.
             Instruksi tambahan (jika ada): ${{ github.event.comment.body }}
-            Berikan analisis singkat dalam Bahasa Indonesia mengenai potensi bug, keamanan, dan saran perbaikan, lalu kirim hasilnya sebagai komentar menggunakan perintah:
-            gh issue comment "$ITEM_NUMBER" --body "<hasil_review>"
+            Tulis hasil analisis singkat dalam Bahasa Indonesia mengenai potensi bug, keamanan, dan saran perbaikan dalam format Markdown. Jangan jalankan perintah shell apa pun, cukup tulis teks jawabannya saja.
+
+      - name: Kirim Komentar ke Issue / PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ITEM_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          GEMINI_RESPONSE: ${{ steps.gemini.outputs.response }}
+        run: |
+          if [ -z "$GEMINI_RESPONSE" ]; then
+            echo "Output Gemini kosong. Periksa log pada step Run Gemini CLI di atas."
+            exit 1
+          fi
+          gh issue comment "$ITEM_NUMBER" --body "$GEMINI_RESPONSE"
